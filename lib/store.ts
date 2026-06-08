@@ -24,7 +24,6 @@ class Store {
   private plannedKeys = new Set<string>();
 
   private async load(): Promise<DataSnapshot> {
-    if (this.snapshot) return this.snapshot;
     const provider = getJiraProvider();
     const [backlog, sprints, team, skillMatrix] = await Promise.all([
       provider.getBacklog(),
@@ -42,8 +41,8 @@ class Store {
 
   async getBacklog(): Promise<JiraTask[]> {
     const { backlog } = await this.load();
-    // Backlog: henüz bir sprinte dahil edilmemiş görevler
-    return backlog.filter((t) => t.status === "Backlog");
+    // Backlog: tamamlanmamış görevler (ToDo, InProgress ve Backlog statüsleri)
+    return backlog.filter((t) => t.status !== "Done");
   }
 
   /** Tüm görevler (geçmiş + aktif + backlog) — benzerlik/tahmin geçmişi için */

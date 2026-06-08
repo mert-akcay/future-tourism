@@ -9,6 +9,8 @@ import type {
   TeamMember,
 } from "@/lib/types";
 import teamData from "@/data/team.json";
+import { fetchTeamFromRoleEndpoint } from "./teamService";
+import { fetchBacklogFromJira } from "./taskService";
 
 /**
  * Gerçek Jira Cloud REST API'sinden SALT-OKUNUR veri çeken sağlayıcı.
@@ -74,12 +76,15 @@ export class JiraCloudProvider implements JiraProvider {
   }
 
   async getBacklog(): Promise<JiraTask[]> {
+    const realBacklog = await fetchBacklogFromJira();
+    if (realBacklog) return realBacklog;
+
     const jql = encodeURIComponent(
       `project = ${this.projectKey} ORDER BY created DESC`
     );
     const fields = `summary,description,issuetype,status,labels,assignee,${this.spField}`;
     const data = await this.get<{ issues: any[] }>(
-      `/rest/api/3/search?jql=${jql}&maxResults=100&fields=${fields}`
+      `/rest/api/2/search?jql=${jql}&maxResults=100&fields=${fields}`
     );
 
     return (data.issues ?? []).map((issue): JiraTask => {
@@ -90,10 +95,7 @@ export class JiraCloudProvider implements JiraProvider {
       return {
         key: issue.key,
         title: f.summary ?? "",
-        description:
-          typeof f.description === "string"
-            ? f.description
-            : f.description?.content?.[0]?.content?.[0]?.text ?? "",
+        description: typeof f.description === "string" ? f.description : "",
         type: (f.issuetype?.name ?? "Task") as TaskType,
         status: this.mapStatus(f.status?.statusCategory?.key ?? "new"),
         storyPoints: this.toStoryPoint(f[this.spField]),
@@ -129,6 +131,8 @@ export class JiraCloudProvider implements JiraProvider {
   }
 
   async getTeam(): Promise<TeamMember[]> {
+    const realTeam = await fetchTeamFromRoleEndpoint();
+    if (realTeam) return realTeam;
     // Yetkinlik/kapasite verisi Jira'da bulunmaz; seed'den okunur.
     return teamData.team as TeamMember[];
   }

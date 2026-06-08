@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { RoleSwitch } from "./role-switch";
 
 const TITLES: Record<string, { title: string; subtitle: string }> = {
   "/": {
@@ -34,7 +33,6 @@ export function Header() {
         <h1 className="text-lg font-semibold leading-tight">{meta.title}</h1>
         <p className="text-xs text-muted-foreground">{meta.subtitle}</p>
       </div>
-      <RoleSwitch />
     </header>
   );
 }
