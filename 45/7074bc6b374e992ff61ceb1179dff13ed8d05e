@@ -1,0 +1,39 @@
+app/api/debug-gemini/route.ts
+  s_4f3d8b4a4b903e::t_8e89b62b2d477a 2,7-14
+  s_4f3d8b4a4b903e::t_63edbb3afb0e74 1,3-6,15
+lib/jira/teamService.ts
+  s_4f3d8b4a4b903e::t_44c6049d4ce781 30-43,46-48,52,57-60,62,64,66-81
+app/planlama/page.tsx
+  s_4f3d8b4a4b903e::t_e0994d9367a691 2
+  s_4f3d8b4a4b903e::t_4b9593e99efa1d 26-27
+lib/ai/geminiPlanning.ts
+  s_4f3d8b4a4b903e::t_d53861be7aaf20 1-59,61-67,79-85,87,89-100,109-200
+  s_4f3d8b4a4b903e::t_2445a7c224f7b3 60,68-78,86,88,101-108
+lib/ai/gemini.ts
+  s_4f3d8b4a4b903e::t_d1d330bfa7918c 9-17,28,36,42
+  s_4f3d8b4a4b903e::t_86c96f7ac76c5d 1-6,8,18-27,29-35,37-41,43
+  s_4f3d8b4a4b903e::t_8e89b62b2d477a 7
+app/api/ai/sprint-goal/route.ts
+  s_4f3d8b4a4b903e::t_cbf187821f162a 1-20
+app/planlama/planlama-client.tsx
+  s_4f3d8b4a4b903e::t_6833deaa54f1a8 43
+  s_4f3d8b4a4b903e::t_d6f6242aa7e178 395,403,406,409-427
+  s_4f3d8b4a4b903e::t_f6fede0f5a9fba 82-83
+  s_4f3d8b4a4b903e::t_f5c2f8fd4e3caa 228-254,256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "457074bc6b374e992ff61ceb1179dff13ed8d05e",
+  "prompts": {},
+  "sessions": {
+    "s_4f3d8b4a4b903e": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "0507b313-04bc-4bf3-8c9e-7ff7a144019b",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "Eren Calikyilmaz <eren.calikyilmaz@turkcell.com.tr>"
+    }
+  }
+}
