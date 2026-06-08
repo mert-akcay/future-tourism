@@ -1,0 +1,76 @@
+{
+  "team": [
+    {
+      "id": "u1",
+      "name": "Elif Yılmaz",
+      "title": "Developer",
+      "role": "Developer",
+      "avatarColor": "#6366f1",
+      "capacity": 10,
+      "currentLoad": 5,
+      "completedLoad": 3
+    },
+    {
+      "id": "u2",
+      "name": "Burak Demir",
+      "title": "Developer",
+      "role": "Developer",
+      "avatarColor": "#0ea5e9",
+      "capacity": 10,
+      "currentLoad": 8,
+      "completedLoad": 5
+    },
+    {
+      "id": "u3",
+      "name": "Ayşe Kaya",
+      "title": "Developer",
+      "role": "Developer",
+      "avatarColor": "#10b981",
+      "capacity": 10,
+      "currentLoad": 3,
+      "completedLoad": 1
+    },
+    {
+      "id": "u4",
+      "name": "Mehmet Şahin",
+      "title": "Analist",
+      "role": "Analist",
+      "avatarColor": "#f59e0b",
+      "capacity": 10,
+      "currentLoad": 4,
+      "completedLoad": 2
+    },
+    {
+      "id": "u5",
+      "name": "Zeynep Arslan",
+      "title": "Analist",
+      "role": "Analist",
+      "avatarColor": "#ef4444",
+      "capacity": 10,
+      "currentLoad": 6,
+      "completedLoad": 3
+    }
+  ],
+  "skillMatrix": [
+    {
+      "memberId": "u1",
+      "skills": { "Frontend": 5, "Backend": 2, "Database": 1, "Test": 3, "DevOps": 1 }
+    },
+    {
+      "memberId": "u2",
+      "skills": { "Frontend": 2, "Backend": 5, "Database": 4, "Test": 2, "DevOps": 3 }
+    },
+    {
+      "memberId": "u3",
+      "skills": { "Frontend": 4, "Backend": 4, "Database": 3, "Test": 3, "DevOps": 2 }
+    },
+    {
+      "memberId": "u4",
+      "skills": { "Frontend": 2, "Backend": 2, "Database": 2, "Test": 5, "DevOps": 2 }
+    },
+    {
+      "memberId": "u5",
+      "skills": { "Frontend": 1, "Backend": 3, "Database": 5, "Test": 2, "DevOps": 5 }
+    }
+  ]
+}

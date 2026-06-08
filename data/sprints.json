@@ -1,0 +1,172 @@
+{
+  "sprints": [
+    {
+      "id": "h12",
+      "name": "Sprint 12",
+      "goal": "Onboarding akışı ve karşılama ekranları",
+      "startDate": "2025-06-02",
+      "endDate": "2025-06-30",
+      "status": "completed",
+      "plannedPoints": 28,
+      "completedPoints": 24,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h13",
+      "name": "Sprint 13",
+      "goal": "Profil ve ayarlar modülü",
+      "startDate": "2025-07-01",
+      "endDate": "2025-07-31",
+      "status": "completed",
+      "plannedPoints": 30,
+      "completedPoints": 28,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h14",
+      "name": "Sprint 14",
+      "goal": "Arama altyapısı temelleri",
+      "startDate": "2025-08-01",
+      "endDate": "2025-08-29",
+      "status": "completed",
+      "plannedPoints": 26,
+      "completedPoints": 22,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h15",
+      "name": "Sprint 15",
+      "goal": "Katalog listeleme ve filtreler",
+      "startDate": "2025-09-01",
+      "endDate": "2025-09-30",
+      "status": "completed",
+      "plannedPoints": 32,
+      "completedPoints": 30,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h16",
+      "name": "Sprint 16",
+      "goal": "Sepet ve ürün detay sayfaları",
+      "startDate": "2025-10-01",
+      "endDate": "2025-10-31",
+      "status": "completed",
+      "plannedPoints": 30,
+      "completedPoints": 27,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h17",
+      "name": "Sprint 17",
+      "goal": "Sipariş oluşturma akışı",
+      "startDate": "2025-11-03",
+      "endDate": "2025-11-28",
+      "status": "completed",
+      "plannedPoints": 34,
+      "completedPoints": 33,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h18",
+      "name": "Sprint 18",
+      "goal": "Stok yönetimi entegrasyonu",
+      "startDate": "2025-12-01",
+      "endDate": "2025-12-31",
+      "status": "completed",
+      "plannedPoints": 28,
+      "completedPoints": 25,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h19",
+      "name": "Sprint 19",
+      "goal": "Kupon ve kampanya motoru",
+      "startDate": "2026-01-01",
+      "endDate": "2026-01-30",
+      "status": "completed",
+      "plannedPoints": 31,
+      "completedPoints": 29,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "h20",
+      "name": "Sprint 20",
+      "goal": "Yönetim paneli temel ekranları",
+      "startDate": "2026-02-02",
+      "endDate": "2026-02-27",
+      "status": "completed",
+      "plannedPoints": 32,
+      "completedPoints": 31,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "s1",
+      "name": "Sprint 21",
+      "goal": "Kullanıcı kimlik doğrulama altyapısı",
+      "startDate": "2026-03-02",
+      "endDate": "2026-03-31",
+      "status": "completed",
+      "plannedPoints": 34,
+      "completedPoints": 31,
+      "completedTaskKeys": ["SCRUM-1", "SCRUM-2", "SCRUM-3", "SCRUM-4"],
+      "carriedOverTaskKeys": ["SCRUM-5"]
+    },
+    {
+      "id": "s2",
+      "name": "Sprint 22",
+      "goal": "Ödeme entegrasyonu ve cüzdan",
+      "startDate": "2026-04-01",
+      "endDate": "2026-04-30",
+      "status": "completed",
+      "plannedPoints": 38,
+      "completedPoints": 29,
+      "completedTaskKeys": ["SCRUM-5", "SCRUM-6", "SCRUM-7"],
+      "carriedOverTaskKeys": ["SCRUM-8", "SCRUM-9"]
+    },
+    {
+      "id": "s3",
+      "name": "Sprint 23",
+      "goal": "Bildirim merkezi ve raporlama",
+      "startDate": "2026-05-01",
+      "endDate": "2026-05-29",
+      "status": "completed",
+      "plannedPoints": 30,
+      "completedPoints": 30,
+      "completedTaskKeys": ["SCRUM-8", "SCRUM-9", "SCRUM-10", "SCRUM-11"],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "s4",
+      "name": "Sprint 24",
+      "goal": "Mobil deneyim ve performans iyileştirmeleri",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-30",
+      "status": "active",
+      "plannedPoints": 26,
+      "completedPoints": 14,
+      "completedTaskKeys": ["SCRUM-12", "SCRUM-13"],
+      "carriedOverTaskKeys": []
+    },
+    {
+      "id": "s5",
+      "name": "Sprint 25",
+      "goal": "",
+      "startDate": "2026-07-01",
+      "endDate": "2026-07-31",
+      "status": "planned",
+      "plannedPoints": 0,
+      "completedPoints": 0,
+      "completedTaskKeys": [],
+      "carriedOverTaskKeys": []
+    }
+  ]
+}
