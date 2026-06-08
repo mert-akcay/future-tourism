@@ -40,7 +40,7 @@ import {
   assignPlannedTasks,
   type MemberAffinity,
 } from "@/lib/ai/planning";
-import { suggestSprintGoal, type SprintGoalSuggestion } from "@/lib/ai/goal";
+import type { SprintGoalSuggestion } from "@/lib/ai/goal";
 import { fmtPct, fmtDate, cn } from "@/lib/utils";
 
 interface Props {
@@ -79,6 +79,8 @@ export function PlanlamaClient({
 }: Props) {
   const [sized, setSized] = React.useState(false);
   const [plannedKeys, setPlannedKeys] = React.useState<Set<string>>(new Set());
+  const [goal, setGoal] = React.useState<SprintGoalSuggestion | null>(null);
+  const [goalLoading, setGoalLoading] = React.useState(false);
   // Manuel SP ve kişi atamaları (otomatik öneriyi geçersiz kılar)
   const [manualPoints, setManualPoints] = React.useState<Map<string, number>>(
     new Map()
@@ -223,11 +225,35 @@ export function PlanlamaClient({
     return m;
   }, [assignmentResult, team, perPersonCapacity]);
 
-  const goal = React.useMemo(
-    () => suggestSprintGoal(plannedTasks, previousSprints),
+  const plannedTasksForGoal = backlog.filter((t) => plannedKeys.has(t.key));
+
+  React.useEffect(() => {
+    if (plannedTasksForGoal.length === 0) {
+      setGoal(null);
+      return;
+    }
+    let cancelled = false;
+    setGoalLoading(true);
+    fetch("/api/ai/sprint-goal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tasks: plannedTasksForGoal, previousSprints }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!cancelled) setGoal(data);
+      })
+      .catch(() => {
+        if (!cancelled) setGoal(null);
+      })
+      .finally(() => {
+        if (!cancelled) setGoalLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [plannedKeys, previousSprints]
-  );
+  }, [plannedKeys]);
 
   // Bir görev kişilere atanmış/efor verisi gösterilebilir mi?
   const showAssignment = (key: string): boolean =>
@@ -366,7 +392,7 @@ export function PlanlamaClient({
       </div>
 
       {/* AI sprint hedefi */}
-      {goal && (
+      {(goal || goalLoading) && (
         <Card>
           <CardHeader className="flex-row items-start justify-between space-y-0">
             <div>
@@ -374,22 +400,31 @@ export function PlanlamaClient({
                 <Target className="h-4 w-4 text-primary" /> AI Sprint Hedefi
               </CardTitle>
               <CardDescription>
-                Seçilen görevlere ve geçmiş sprintlere göre öneri
+                Gemini ile seçilen görevlere göre önerilen hedef
               </CardDescription>
             </div>
-            <Badge variant="secondary">{goal.theme}</Badge>
+            {goal && <Badge variant="secondary">{goal.theme}</Badge>}
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="rounded-lg bg-accent/60 p-4">
-              <p className="flex items-start gap-2 font-medium text-accent-foreground">
-                <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
-                {goal.goal}
-              </p>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">Gerekçe:</span>{" "}
-              {goal.rationale}
-            </p>
+            {goalLoading ? (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Sparkles className="h-4 w-4 animate-spin" />
+                Gemini hedef oluşturuyor…
+              </div>
+            ) : goal ? (
+              <>
+                <div className="rounded-lg bg-accent/60 p-4">
+                  <p className="flex items-start gap-2 font-medium text-accent-foreground">
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
+                    {goal.goal}
+                  </p>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-medium text-foreground">Gerekçe:</span>{" "}
+                  {goal.rationale}
+                </p>
+              </>
+            ) : null}
           </CardContent>
         </Card>
       )}

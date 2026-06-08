@@ -1,6 +1,5 @@
 import { store } from "@/lib/store";
-import { predictSizes } from "@/lib/ai/sizing";
-import { suggestForBlockers } from "@/lib/ai/blockers";
+import { geminiPredictSizes, geminiSuggestBlockers } from "@/lib/ai/geminiPlanning";
 import { computeAffinities } from "@/lib/ai/planning";
 import { workDaysBetween } from "@/lib/utils";
 import { PlanlamaClient } from "./planlama-client";
@@ -24,8 +23,8 @@ export default async function PlanlamaPage() {
     store.getCompletedSprints(),
   ]);
 
-  const predictions = predictSizes(backlog, sizedHistory);
-  const blockers = suggestForBlockers(backlog);
+  const predictions = await geminiPredictSizes(backlog);
+  const blockers = await geminiSuggestBlockers(backlog);
   const affinities = computeAffinities(team, allTasks);
   const workDays = plannedSprint
     ? workDaysBetween(plannedSprint.startDate, plannedSprint.endDate)
